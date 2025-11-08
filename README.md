@@ -1,97 +1,143 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# 🛍️ React Native E-Commerce App  
+**Assignment for Pallet | SDE I (React Native)**  
 
-# Getting Started
+A fully functional e-commerce mobile app built using **React Native CLI** featuring product listing, cart management, barcode scanning, authentication, and offline data persistence.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+---
 
-## Step 1: Start Metro
+## 🧩 Table of Contents
+- [Architecture Overview](#architecture-overview)
+- [Setup Instructions](#setup-instructions)
+- [How to Run the App](#how-to-run-the-app)
+- [Features Implemented](#features-implemented)
+- [Screenshots / GIFs](#screenshots--gifs)
+- [Packages Used with Justification](#packages-used-with-justification)
+- [Folder Structure](#folder-structure)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+---
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+## 🏗️ Architecture Overview
 
-```sh
-# Using npm
-npm start
+### 🔹 Tech Stack
+- **React Native CLI** (not Expo)
+- **State Management:** Zustand + MMKV for persistence
+- **Authentication:** Google Sign-In (`@react-native-google-signin/google-signin`)
+- **Networking:** Fetch API
+- **Barcode Scanning:** VisionCamera v4 (`react-native-vision-camera`)
+- **Navigation:** React Navigation (Stack + Bottom Tabs)
+- **Storage:** MMKV (fast key-value storage for offline persistence)
+- **UI Components:** React Native Core Components (FlatList, Modal, etc.)
 
-# OR using Yarn
-yarn start
+---
+
+### 🔹 App Architecture
+
+src/
+│
+├── api/
+│ └── productService.js # API calls for product fetching
+│
+├── components/
+│ ├── ProductCard.js # Product grid cards
+│ ├── FloatingCartButton.js # Cart shortcut button
+│ └── SkeletonGrid.js # Loading skeleton placeholder
+│
+├── navigation/
+│ └── AppNavigator.js # Stack + Bottom Tabs setup
+│
+├── screens/
+│ ├── LoginScreen.js # Google Sign-In
+│ ├── ProductListScreen.js # Product grid, pagination, search
+│ ├── ProductDetailsScreen.js # Carousel + zoom + add to cart
+│ ├── CartScreen.js # Cart management & checkout mock
+│ ├── BarcodeScannerScreen.js # VisionCamera QR/Barcode scanner
+│ └── ProfileScreen.js # Logout + profile info
+│
+└── stores/
+└── useCartStore.js # Zustand + MMKV cart persistence
+└── useProductStore.js # Zustand 
+
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Prerequisites
+- Node.js ≥ 18  
+- Android Studio (or a physical Android device)  
+- JDK 17  
+- React Native CLI configured  
+- Google Cloud project for OAuth client (for Google Sign-In)
+
+### 2️⃣ Clone the repository
+```bash
+git clone https://github.com/<your-username>/react-native-ecommerce.git
+cd react-native-ecommerce
 ```
+3️⃣ Install dependencies
+yarn install
 
-## Step 2: Build and run your app
+4️⃣ Link native dependencies (only for CLI)
+npx pod-install ios  # if building for iOS
+npx react-native link react-native-vector-icons
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+5️⃣ Configure Google Sign-In
 
-### Android
+Go to Google Cloud Console → Credentials → OAuth Client IDs
 
-```sh
-# Using npm
-npm run android
+Create a Web Client ID
 
-# OR using Yarn
-yarn android
-```
+Replace it in LoginScreen.js:
 
-### iOS
+GoogleSignin.configure({
+  webClientId: '<YOUR_WEB_CLIENT_ID>',
+  offlineAccess: true,
+});
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+▶️ How to Run the App
+On Android:
+npx react-native run-android
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+On iOS:
+npx react-native run-ios
 
-```sh
-bundle install
-```
 
-Then, and every time you update your native dependencies, run:
+Then:
 
-```sh
-bundle exec pod install
-```
+Sign in using your Google Account
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+Explore products on the Home tab
 
-```sh
-# Using npm
-npm run ios
+Add products to the cart
 
-# OR using Yarn
-yarn ios
-```
+Scan barcodes from the Scanner tab
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+View your profile and logout
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+🌟 Features Implemented
+Feature	Description
+🔐 Login with Google	Secure OAuth via @react-native-google-signin/google-signin
+🏠 Product Listing Screen	Grid layout (2 columns), infinite scroll, pull-to-refresh, debounced search
+🛒 Cart Management	Add, remove, update quantity, apply coupon mock, price breakdown
+💾 Persistent Cart	Cart stored in MMKV, remains after app restart
+📷 Barcode Scanner	react-native-vision-camera v4 with permission handling and flashlight toggle
+🖼 Product Details	Image carousel with pinch-to-zoom, share button, quantity selector
+🧱 Skeleton Loading	Smooth placeholder animations during API fetch
+🔍 Debounced Search	Efficient product search with delayed API calls
+📱 Bottom Navigation	Tabs: Home, Scanner, Profile
+👤 Profile Screen	Display profile info + Logout button
 
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+📦 Packages Used with Justification
+Package	Purpose	Reason
+@react-navigation/native	App navigation	Core navigation library
+@react-navigation/stack	Stack navigation	For inner screens
+@react-navigation/bottom-tabs	Tab navigation	For Home / Scanner / Profile tabs
+@react-native-google-signin/google-signin	Google OAuth	Required for login
+react-native-mmkv	Local storage	Faster and secure than AsyncStorage
+zustand	Global state	Simple and lightweight state management
+lodash.debounce	Debounced search	Prevents API spam while typing
+react-native-vision-camera	Camera + barcode scanner	High-performance camera framework
+react-native-vector-icons	Tab icons	Beautiful scalable icons
+react-native-image-viewing	Zoomable image viewer	For product image zoom
+react-native-linear-gradient (optional)	Shimmer animation	For skeleton loading
+react-native-reanimated (optional)	Smooth transitions	For animations
