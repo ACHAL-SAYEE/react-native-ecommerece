@@ -30,8 +30,9 @@ export default function ProductListScreen({ navigation }) {
 
   const loadProducts = useCallback(
     async (pg = 1, append = false) => {
+      console.log("entered ",page)
       if (loading || (pg > totalPages && append)) return;
-
+      setLoading(true);
       try {
         if (pg === 1) setRefreshing(true);
         else setLoading(true);
@@ -46,7 +47,6 @@ export default function ProductListScreen({ navigation }) {
         const total = parseInt(data?.totalPages || 1);
         setTotalPages(total);
 
-        // ✅ store globally using Zustand
         setProducts(append ? [...products, ...newItems] : newItems);
         console.log('products ', data.data, products);
         setPage(pg);
@@ -81,15 +81,14 @@ export default function ProductListScreen({ navigation }) {
     [addItem, navigation],
   );
 
-  // initial load
   useEffect(() => {
-    loadProducts(1);
+    loadProducts();
   }, []);
 
   const handleRefresh = () => {
     setPage(1);
     clearProducts([]);
-    loadProducts(1);
+    loadProducts();
   };
 
   const handleLoadMore = () => {
@@ -116,7 +115,7 @@ export default function ProductListScreen({ navigation }) {
         }}
       />
 
-      {loading && page === 1 ? (
+      {refreshing ? (
         <SkeletonGrid /> 
       ) : (
         <FlatList

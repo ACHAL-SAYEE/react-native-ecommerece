@@ -135,7 +135,6 @@ Package	Purpose	Reason
 @react-native-google-signin/google-signin	Google OAuth	Required for login
 react-native-mmkv	Local storage	Faster and secure than AsyncStorage
 zustand	Global state	Simple and lightweight state management
-lodash.debounce	Debounced search	Prevents API spam while typing
 react-native-vision-camera	Camera + barcode scanner	High-performance camera framework
 react-native-vector-icons	Tab icons	Beautiful scalable icons
 react-native-image-viewing	Zoomable image viewer	For product image zoom

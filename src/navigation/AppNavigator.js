@@ -8,16 +8,30 @@ import ProductDetailsScreen from '../screens/ProductDetailsScreen';
 import CartScreen from '../screens/CartScreen';
 import BarcodeScannerScreen from '../screens/BarcodeScannerScreen';
 import ProfileScreen from '../screens/ProfileScreen';
-import  Ionicons  from 'react-native-vector-icons/Ionicons'; 
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { StatusBar } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
 function HomeStack() {
   return (
     <Stack.Navigator>
-      <Stack.Screen name="Products" component={ProductListScreen} options={{ title: 'Products' }} />
-      <Stack.Screen name="ProductDetails" component={ProductDetailsScreen} options={{ title: 'Details' }} />
-      <Stack.Screen name="Cart" component={CartScreen} options={{ title: 'Your Cart' }} />
+      <Stack.Screen
+        name="Products"
+        component={ProductListScreen}
+        options={{ title: 'Products' }}
+      />
+      <Stack.Screen
+        name="ProductDetails"
+        component={ProductDetailsScreen}
+        options={{ title: 'Details' }}
+      />
+      <Stack.Screen
+        name="Cart"
+        component={CartScreen}
+        options={{ title: 'Your Cart' }}
+      />
     </Stack.Navigator>
   );
 }
@@ -49,11 +63,16 @@ function MainTabs() {
 
 export default function AppNavigator() {
   return (
+    <SafeAreaProvider>
     <NavigationContainer>
+      <StatusBar
+        barStyle="dark-content"
+      />
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         <Stack.Screen name="Login" component={LoginScreen} />
         <Stack.Screen name="MainTabs" component={MainTabs} />
       </Stack.Navigator>
     </NavigationContainer>
+    </SafeAreaProvider>
   );
 }

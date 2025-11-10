@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, Button, ActivityIndicator, StyleSheet, Alert } from 'react-native';
+import {
+  View,
+  Text,
+  Image,
+  Button,
+  ActivityIndicator,
+  StyleSheet,
+  Alert,
+} from 'react-native';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import { createMMKV } from 'react-native-mmkv';
 
@@ -10,7 +18,6 @@ export default function ProfileScreen({ navigation }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // ✅ Load user from MMKV
     const userData = storage.getString('user');
     if (userData) {
       try {
@@ -42,17 +49,21 @@ export default function ProfileScreen({ navigation }) {
     ]);
   };
 
-  if (loading) return <ActivityIndicator size="large" style={{ marginTop: 40 }} />;
+  if (loading)
+    return <ActivityIndicator size="large" style={{ marginTop: 40 }} />;
 
   if (!user)
     return (
       <View style={styles.center}>
         <Text style={styles.text}>No user found.</Text>
-        <Button title="Go to Login" onPress={() => navigation.replace('Login')} />
+        <Button
+          title="Go to Login"
+          onPress={() => navigation.replace('Login')}
+        />
       </View>
     );
 
-  const { user: userInfo } = user; // Google response has `user` object
+  const { user: userInfo } = user;
 
   return (
     <View style={styles.container}>
@@ -75,6 +86,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: 20,
+    borderWidth: 1,
   },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   avatar: {
@@ -83,7 +95,7 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     marginBottom: 20,
   },
-  name: { fontSize: 22, fontWeight: 'bold', marginBottom: 5 },
+  name: { fontSize: 22, fontWeight: 'bold', marginBottom: 5, borderWidth: 1 },
   email: { fontSize: 16, color: '#555', marginBottom: 30 },
   text: { fontSize: 16, color: '#777', marginBottom: 20 },
   btnContainer: { width: '60%' },
